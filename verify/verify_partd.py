@@ -6,7 +6,7 @@ The numbers it writes to verify_results.json are the reference values the
 reloaded Qlik app must match.
 
 Usage:
-    python -I verify/verify_partd.py data/raw/DSD_PTD_RY26_P04_V10_DY24_BGM.csv verify/verify_results.json
+    python verify/verify_partd.py data/raw/DSD_PTD_RY26_P04_V10_DY24_BGM.csv verify/verify_results.json
 Needs: Python 3.10+ and pandas.
 """
 import hashlib

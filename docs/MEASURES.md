@@ -1,6 +1,6 @@
 # Measures
 
-These are the 33 master measures in the app, with the exact names used. Create each one under Assets, Master items, Measures. Set Number formatting to **Custom** and enter the pattern shown.
+These are the 33 master measures in the app, with the exact names used. All are master items. Number formatting is **Custom**, with the pattern shown.
 
 **Check** is the value the measure shows with no selections. "Qlik" in the last column means the value was seen in the reloaded app on 2026-12-04 and matched the pandas check (`verify/verify_results.json`). "pandas" means it was computed in pandas and the measure exists in the app but was not displayed on its own.
 
@@ -28,7 +28,7 @@ These follow whatever is selected, including Year. Use them in trends with Year 
 
 Cost per Claim is a ratio of two sums, not an average of the CMS per-row averages, so it stays correct at any level (one drug, a drug type, the whole market).
 
-Beneficiary-Drug Count is named that way on purpose. CMS counts beneficiaries per drug, so a person taking three drugs is counted three times in a total. It is exact for one drug and an over-count across drugs. Never label it "unique beneficiaries".
+Beneficiary-Drug Count is named that way on purpose. CMS counts beneficiaries per drug, so a person taking three drugs is counted three times in a total. It is exact for one drug where CMS publishes it (the count is blank for 199 drugs in 2024) and an over-count across drugs. Never label it "unique beneficiaries".
 
 ## Current year against prior year
 
@@ -103,7 +103,7 @@ Trend check by year:
 - **Share of Total Spending** The selected drugs' spending as a share of the whole market. The top of the fraction respects selections, the bottom ignores them.
 - **Top N Share of Spending** The share of all spending that goes on the N biggest drugs. Inside the set, the search in double quotes ranks every drug by its current-year spending and keeps those ranked N or better. `vTopN` is set to 10 in the load script.
 
-Why ignoring selections is the right behaviour here: a top-10 list and a market total are reference points. If they shrank to the user's selection, a selected drug would always look like 100% of the market and rank 1 of 1.
+Why ignoring selections is the right behavior here: a top-10 list and a market total are reference points. If they shrank to the user's selection, a selected drug would always look like 100% of the market and rank 1 of 1.
 
 This was tested in the app: with Eliquis selected, the KPIs on the sheet dropped to Eliquis ($20.8B, $863.42 per claim), the Top 10 chart kept all ten drugs and Top N Share of Spending stayed at 28.5%. See `screenshots/1b_overview_with_eliquis_selected.jpg`.
 
@@ -118,6 +118,6 @@ This was tested in the app: with Eliquis selected, the KPIs on the sheet dropped
 
 - **Established Drugs Spending YoY %** Growth in spending counting only drugs that have spending in both years. `P()` returns the drugs that are possible (have data) in a given year. The top of the fraction is current-year spending for drugs that existed in the prior year. The bottom is prior-year spending for drugs that still exist in the current year.
 - **New Drugs in CY** How many drugs have current-year spending but none in the prior year. `E()` returns the drugs that are excluded (have no data) in the prior year.
-- **New Drugs Spending CY** What those new drugs cost in the current year.
+- **New Drugs Spending CY** What those new drugs cost in the current year. "New" means no reportable spending in the prior year. That is not always a launch: 23 of the 220 had spending in an earlier year.
 
-Together these split the 4.7% growth into "existing drugs grew 4.3%" and "220 new entries added $1.13 billion", which is the first question a pharmacy benefit analyst asks about a trend number.
+Together these split the 4.7% growth into "existing drugs grew 4.3%" and "220 new entries added $1.13 billion". A fuller trend analysis would go on to split the 4.3% into utilization, unit cost and mix, using the dosage-unit fields that are loaded but not yet used in a measure.

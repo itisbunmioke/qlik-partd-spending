@@ -1,6 +1,6 @@
 # Sheet layouts
 
-Four sheets, all built from the same Qlik Cloud sheet template, **"Charts with filters on side"**. The template gives every sheet the same skeleton, so the app feels consistent and each sheet takes about fifteen minutes to fill:
+Four sheets, all built from the same Qlik Cloud sheet template, **"Charts with filters on side"**. The template gives every sheet the same skeleton, so the app feels consistent:
 
 ```
 +--------+---------------+---------------+---------------+
@@ -47,7 +47,7 @@ Checked in the app, no selections:
 | 2023 | 478,572,738 | 1,616,688,565 | $170.60 | 3,405 | $275,808,918,753 |
 | 2024 | 505,276,153 | 1,711,657,015 | $168.65 | 3,625 | $288,667,842,058 |
 
-The year-on-year figures (spending +4.7%, cost per claim -1.1%) are on the Movers and Drug Detail tables.
+Spending year on year (+4.7%) is on the Brand vs Generic and Movers tables. Cost per claim year on year (-1.1%) is on the Movers table.
 
 Selection test: select Brand Name = Eliquis. The first two panels drop to Eliquis ($20.8B, $863.42). Panel 3 does not move: 28.5% and all ten drugs still showing. That is the set analysis working as intended.
 
@@ -77,7 +77,7 @@ Checked in the app, no selections: KPIs $288.7B, $168.65, 100.0%. First table ro
 
 With Eliquis selected: Share of Total Spending reads 7.2%.
 
-Note on the manufacturer chart: it uses the manufacturer-level table. Selecting a manufacturer in the filter pane shows the drugs that manufacturer makes. The Spending measures on the rest of the sheet then show those drugs' full totals, across all their manufacturers. Only the Manufacturer Spending measure is that manufacturer's own part.
+Note on the manufacturer chart: it uses the manufacturer-level table and adds up all selected years (2020 to 2024 when no year is selected), while the tiles above it show the current year. Selecting a manufacturer in the filter pane shows the drugs that manufacturer makes. The Spending measures on the rest of the sheet then show those drugs' full totals, across all their manufacturers. Only the Manufacturer Spending measure is that manufacturer's own part.
 
 ---
 
@@ -101,7 +101,7 @@ Checked in the app, no selections: KPIs $1,163.45, $24.49, 87.3%.
 | Brand | 216,640,463 | $1,163.45 | 2,441 | $252,049,756,371 | 8.3% |
 | Generic | 1,495,016,552 | $24.49 | 1,184 | $36,618,085,688 | -15.0% |
 
-Panel 3 pairs two sides of one story: generics are 87% of claims (the KPI) while brands are 87% of gross spending (the chart, rising from 81% in 2020).
+Panel 3 pairs two sides of one story: generics are 87% of claims (the KPI) while brands are 87% of gross spending (the chart, rising from 81% in 2020). The two figures are different and happen to round alike: 87.34% of claims and 87.31% of spending. The 2024 generic figures are affected by the 2024 pricing change described in the README.
 
 The two cost per claim charts are separate on purpose. Brand is about 47 times generic, so on one axis the generic bars would be invisible.
 
@@ -130,6 +130,6 @@ Checked in the app, no selections: KPIs $12.9B, 4.3%, 220.
 | Eliquis | Apixaban | 0.1% | $2,501,477,258 | $20,774,929,225 | $18,273,451,967 | 13.7% |
 | Vyndamax | Tafamidis | 0.4% | $1,481,152,349 | $2,830,811,857 | $1,349,659,508 | 109.7% |
 
-Largest decreases (panel 2): Lantus Solostar, Trulicity, Novolog Flexpen, Symbicort, Levemir Flexpen. Largest new entries (panel 3): Dapagliflozin, Winrevair, Mirabegron ER.
+Largest decreases (panel 2): Lantus Solostar, Trulicity, Novolog Flexpen, Symbicort, Levemir Flexpen. Largest new entries (panel 3): Dapagliflozin, Winrevair, Mirabegron ER. "New" means no reportable spending in the prior year, which is not always a launch.
 
 Reading the table: Spending Change is the dollar impact. Spending YoY % is the growth rate. Cost per Claim YoY % shows whether the price of a fill moved. Mounjaro, Ozempic and Jardiance all grew strongly while their cost per claim fell, so that growth is volume, not price.

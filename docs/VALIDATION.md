@@ -1,6 +1,6 @@
 # Validation
 
-Every figure in the app was checked against an independent calculation.
+The figures on the app's sheets were checked against an independent calculation.
 
 `verify/verify_partd.py` reads the same CMS file with pandas and repeats the load script's logic step by step: the same row filters, the same unpivot from one block of columns per year to one row per year, the same Drug Type rule. It then recomputes each measure and writes the results to `verify/verify_results.json`.
 
@@ -41,3 +41,6 @@ The table compares that output with what the reloaded Qlik app showed on 2026-12
 - It confirms the app matches the source file. It does not confirm the source file is right.
 - The Drug Type label is a naming rule. Both tools apply the same rule, so they agree with each other, but neither proves the rule is correct for every drug.
 - Chart rendering and sort order were checked by eye, not by script.
+- It is a second implementation of the same rules by the same author. It catches loading and expression mistakes, not a rule that is wrong in both.
+- The manufacturer chart and the unit-cost fields are not checked.
+- Six of the 33 measures were not viewed in the app: five were computed in pandas only, and Cost per Beneficiary has no single check value.
