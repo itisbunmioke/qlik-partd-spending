@@ -1,0 +1,179 @@
+///$tab 1 Config
+// =====================================================================
+// Medicare Part D Spending by Drug - Qlik Sense load script
+// Source : CMS "Medicare Part D Spending by Drug", 2026 release
+//          (data years 2020 to 2024), data.cms.gov
+// Layers : 2 Extract   raw CSV            -> PartD_Extract_Raw.qvd
+//          3 Transform raw QVD            -> Drug / DrugYear / ManufacturerYear QVDs
+//          4 Model     transform QVDs     -> the app's data model
+// Keep Qlik's own auto-generated "Main" section first. Add each "///$tab"
+// block below as its own section, in this order.
+// =====================================================================
+
+// The CMS file uses a dot for decimals and no thousands separator.
+SET ThousandSep = ',';
+SET DecimalSep  = '.';
+
+// Fields that start with % are keys only. Hide them from the field lists.
+SET HidePrefix = '%';
+
+// Where the files live. In Qlik Cloud both are the DataFiles area of the space.
+// In Qlik Sense Desktop, point these at a folder connection, for example
+// 'lib://PartD/raw/' and 'lib://PartD/qvd/'.
+LET vRawPath = 'lib://DataFiles/';
+LET vQvdPath = 'lib://DataFiles/';
+LET vRawFile = 'DSD_PTD_RY26_P04_V10_DY24_BGM.csv';
+
+// The years in this release. When CMS publishes the next release, change these
+// two numbers and vRawFile. Nothing else in the script needs to change.
+SET vFirstYear = 2020;
+SET vLastYear  = 2024;
+
+// Two-digit years, used in two CMS column names such as
+// Chg_Avg_Spnd_Per_Dsg_Unt_23_24 and CAGR_Avg_Spnd_Per_Dsg_Unt_20_24.
+LET vFirstYY = Right($(vFirstYear), 2);
+LET vPriorYY = Right($(vLastYear) - 1, 2);
+LET vLastYY  = Right($(vLastYear), 2);
+
+// How many drugs the "top N" charts and measures show.
+SET vTopN = 10;
+
+///$tab 2 Extract
+// ---------------------------------------------------------------------
+// EXTRACT LAYER
+// Read the CMS file exactly as published (one row per drug per
+// manufacturer, one block of columns per year) and store it as a QVD.
+// No business rules here, so the QVD is a faithful copy of the source.
+// ---------------------------------------------------------------------
+PartD_Raw:
+LOAD *
+FROM [$(vRawPath)$(vRawFile)]
+(txt, utf8, embedded labels, delimiter is ',', msq);
+
+LET vRowsRaw = NoOfRows('PartD_Raw');
+
+STORE PartD_Raw INTO [$(vQvdPath)PartD_Extract_Raw.qvd] (qvd);
+DROP TABLE PartD_Raw;
+
+///$tab 3 Transform
+// ---------------------------------------------------------------------
+// TRANSFORM LAYER
+// Reads only the extract QVD. Builds three tables and stores each as a QVD.
+//
+// The CMS file has two kinds of row for every drug:
+//   Mftr_Name = 'Overall'   the drug total across all manufacturers
+//   Mftr_Name = a company   that manufacturer's part of the drug
+// 'Overall' rows feed the drug dimension and the drug-by-year fact.
+// Manufacturer rows feed a separate manufacturer-by-year table.
+// ---------------------------------------------------------------------
+
+// --- 3a. Drug dimension: one row per brand name + generic name ---------
+// CMS does not publish a brand/generic flag. [Drug Type] is derived:
+// if the product name starts with the same first word as the generic
+// (ingredient) name, the product is sold under its generic name, so it is
+// 'Generic'. Otherwise it is 'Brand'. The '*' CMS adds to some names is
+// ignored for this test, and - / , are treated as spaces.
+Drug:
+LOAD
+    DrugKey,
+    [Brand Name],
+    [Generic Name],
+    [Manufacturer Count],
+    [Unit Cost Change vs Prior Year],
+    [Unit Cost CAGR],
+    If(BrandFirstWord = GenericFirstWord, 'Generic', 'Brand') AS [Drug Type];
+LOAD
+    Brnd_Name & '|' & Gnrc_Name AS DrugKey,
+    Brnd_Name                   AS [Brand Name],
+    Gnrc_Name                   AS [Generic Name],
+    Tot_Mftr                    AS [Manufacturer Count],
+    If(IsNum([Chg_Avg_Spnd_Per_Dsg_Unt_$(vPriorYY)_$(vLastYY)]),
+       [Chg_Avg_Spnd_Per_Dsg_Unt_$(vPriorYY)_$(vLastYY)])  AS [Unit Cost Change vs Prior Year],
+    If(IsNum([CAGR_Avg_Spnd_Per_Dsg_Unt_$(vFirstYY)_$(vLastYY)]),
+       [CAGR_Avg_Spnd_Per_Dsg_Unt_$(vFirstYY)_$(vLastYY)]) AS [Unit Cost CAGR],
+    SubField(Replace(Replace(Replace(Upper(Trim(PurgeChar(Brnd_Name, '*'))), '-', ' '), '/', ' '), ',', ' '), ' ', 1) AS BrandFirstWord,
+    SubField(Replace(Replace(Replace(Upper(Trim(PurgeChar(Gnrc_Name, '*'))), '-', ' '), '/', ' '), ',', ' '), ' ', 1) AS GenericFirstWord
+FROM [$(vQvdPath)PartD_Extract_Raw.qvd] (qvd)
+WHERE Mftr_Name = 'Overall';
+
+// --- 3b. Unpivot: one block of columns per year -> one row per year ----
+// Each pass of the loop reads one year's columns (for example
+// Tot_Spndng_2022) and renames them to plain names with a Year field.
+// Because every pass produces the same field names, Qlik appends the rows
+// to the same table automatically.
+// A blank spending cell means CMS has no reportable data for that drug in
+// that year (not on the market, or fewer than 11 claims), so that drug-year
+// is left out. Other blank cells are loaded as NULL, not zero.
+FOR vYear = $(vFirstYear) TO $(vLastYear)
+
+    DrugYear:
+    LOAD
+        Brnd_Name & '|' & Gnrc_Name & '|' & $(vYear) AS [%DrugYearKey],
+        Brnd_Name & '|' & Gnrc_Name                  AS DrugKey,
+        $(vYear)                                     AS Year,
+        [Tot_Spndng_$(vYear)]                        AS [Total Spending],
+        [Tot_Dsg_Unts_$(vYear)]                      AS [Total Dosage Units],
+        [Tot_Clms_$(vYear)]                          AS [Total Claims],
+        If(IsNum([Tot_Benes_$(vYear)]), [Tot_Benes_$(vYear)])       AS [Total Beneficiaries],
+        [Avg_Spnd_Per_Dsg_Unt_Wghtd_$(vYear)]        AS [Avg Spend per Dosage Unit],
+        If(IsNum([Outlier_Flag_$(vYear)]), [Outlier_Flag_$(vYear)]) AS [Outlier Flag]
+    FROM [$(vQvdPath)PartD_Extract_Raw.qvd] (qvd)
+    WHERE Mftr_Name = 'Overall'
+      AND IsNum([Tot_Spndng_$(vYear)]);
+
+    ManufacturerYear:
+    LOAD
+        Brnd_Name & '|' & Gnrc_Name & '|' & $(vYear) AS [%DrugYearKey],
+        Mftr_Name                                    AS Manufacturer,
+        [Tot_Spndng_$(vYear)]                        AS [Mfr Spending],
+        [Tot_Clms_$(vYear)]                          AS [Mfr Claims]
+    FROM [$(vQvdPath)PartD_Extract_Raw.qvd] (qvd)
+    WHERE Mftr_Name <> 'Overall'
+      AND IsNum([Tot_Spndng_$(vYear)]);
+
+NEXT vYear
+
+// --- 3c. Store the transform layer and clear memory -------------------
+STORE Drug             INTO [$(vQvdPath)PartD_Drug.qvd] (qvd);
+STORE DrugYear         INTO [$(vQvdPath)PartD_DrugYear.qvd] (qvd);
+STORE ManufacturerYear INTO [$(vQvdPath)PartD_ManufacturerYear.qvd] (qvd);
+
+DROP TABLES Drug, DrugYear, ManufacturerYear;
+
+///$tab 4 Model
+// ---------------------------------------------------------------------
+// MODEL LAYER
+// The app's data model is loaded only from the transform QVDs.
+//
+//   Drug (1 row per drug)
+//     | DrugKey
+//   DrugYear (1 row per drug per year, the fact table)
+//     | %DrugYearKey
+//   ManufacturerYear (1 row per drug per manufacturer per year)
+//
+// ManufacturerYear links through one combined key (%DrugYearKey) and
+// carries no DrugKey or Year of its own. Two shared fields between two
+// tables would make Qlik build a synthetic key.
+// ---------------------------------------------------------------------
+Drug:
+LOAD * FROM [$(vQvdPath)PartD_Drug.qvd] (qvd);
+
+DrugYear:
+LOAD * FROM [$(vQvdPath)PartD_DrugYear.qvd] (qvd);
+
+ManufacturerYear:
+LOAD * FROM [$(vQvdPath)PartD_ManufacturerYear.qvd] (qvd);
+
+///$tab 5 Checks
+// ---------------------------------------------------------------------
+// Row counts written to the reload log. Compare them with the documented counts.
+// 2026 release: raw 14,536 | Drug 3,625 | DrugYear 16,192 | ManufacturerYear 45,213
+// ---------------------------------------------------------------------
+LET vRowsDrug     = NoOfRows('Drug');
+LET vRowsDrugYear = NoOfRows('DrugYear');
+LET vRowsMfrYear  = NoOfRows('ManufacturerYear');
+
+TRACE Raw rows read from CSV : $(vRowsRaw);
+TRACE Drug rows              : $(vRowsDrug);
+TRACE DrugYear rows          : $(vRowsDrugYear);
+TRACE ManufacturerYear rows  : $(vRowsMfrYear);

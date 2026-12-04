@@ -1,0 +1,466 @@
+{
+  "source_file": "DSD_PTD_RY26_P04_V10_DY24_BGM.csv",
+  "source_sha256": "5dcc9d7bd7d7f88d9f6b24485c06d961ed6d70f9aa6deffa50dd47a6854c2a55",
+  "years_covered": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "current_year": 2024,
+  "prior_year": 2023,
+  "raw_rows": 14536,
+  "raw_columns": 46,
+  "raw_overall_rows": 3625,
+  "raw_manufacturer_rows": 10911,
+  "model": {
+    "Drug_rows": 3625,
+    "distinct_brand_names": 3508,
+    "distinct_generic_names": 1982,
+    "DrugYear_rows_after_unpivot": 16192,
+    "DrugYear_rows_by_year": {
+      "2020": 2887,
+      "2021": 3054,
+      "2022": 3221,
+      "2023": 3405,
+      "2024": 3625
+    },
+    "ManufacturerYear_rows_after_unpivot": 45213,
+    "distinct_manufacturers": 968,
+    "drug_type_counts": {
+      "Brand": 2441,
+      "Generic": 1184
+    }
+  },
+  "all_years": {
+    "total_spending": 1211861364200.65,
+    "total_claims": 7805247108
+  },
+  "by_year": {
+    "2020": {
+      "drugs": 2887,
+      "total_spending": 194092038339.14,
+      "total_claims": 1454422165,
+      "total_dosage_units": 110824788315.966,
+      "beneficiaries_summed_across_drugs": 407522931,
+      "drug_years_with_beneficiary_count": 2828,
+      "avg_cost_per_claim": 133.4496
+    },
+    "2021": {
+      "drugs": 3054,
+      "total_spending": 213513349360.93,
+      "total_claims": 1483268229,
+      "total_dosage_units": 113394109629.108,
+      "beneficiaries_summed_across_drugs": 422904431,
+      "drug_years_with_beneficiary_count": 2980,
+      "avg_cost_per_claim": 143.9479
+    },
+    "2022": {
+      "drugs": 3221,
+      "total_spending": 239779215689.48,
+      "total_claims": 1539211134,
+      "total_dosage_units": 119426391653.111,
+      "beneficiaries_summed_across_drugs": 446430100,
+      "drug_years_with_beneficiary_count": 3126,
+      "avg_cost_per_claim": 155.7806
+    },
+    "2023": {
+      "drugs": 3405,
+      "total_spending": 275808918752.7,
+      "total_claims": 1616688565,
+      "total_dosage_units": 124660472463.37,
+      "beneficiaries_summed_across_drugs": 478572738,
+      "drug_years_with_beneficiary_count": 3288,
+      "avg_cost_per_claim": 170.6011
+    },
+    "2024": {
+      "drugs": 3625,
+      "total_spending": 288667842058.4,
+      "total_claims": 1711657015,
+      "total_dosage_units": 131212310672.749,
+      "beneficiaries_summed_across_drugs": 505276153,
+      "drug_years_with_beneficiary_count": 3426,
+      "avg_cost_per_claim": 168.6482
+    }
+  },
+  "year_on_year": {
+    "spending_cy": 288667842058.4,
+    "spending_py": 275808918752.7,
+    "spending_change": 12858923305.7,
+    "spending_pct_change": 0.046623,
+    "claims_pct_change": 0.058743,
+    "cost_per_claim_pct_change": -0.011448,
+    "established_drugs_spending_cy": 287534896477.15,
+    "established_drugs_spending_pct_change": 0.042515,
+    "new_drugs_in_cy_count": 220,
+    "new_drugs_in_cy_spending": 1132945581.25
+  },
+  "brand_vs_generic": {
+    "2020": {
+      "Brand": {
+        "drugs": 1851,
+        "spending": 157288589400.3,
+        "claims": 178553831,
+        "cost_per_claim": 880.9029
+      },
+      "Generic": {
+        "drugs": 1036,
+        "spending": 36803448938.84,
+        "claims": 1275868334,
+        "cost_per_claim": 28.8458
+      },
+      "generic_share_of_claims": 0.877234,
+      "brand_share_of_spending": 0.810381
+    },
+    "2021": {
+      "Brand": {
+        "drugs": 1991,
+        "spending": 175940419622.11,
+        "claims": 177753123,
+        "cost_per_claim": 989.8021
+      },
+      "Generic": {
+        "drugs": 1063,
+        "spending": 37572929738.82,
+        "claims": 1305515106,
+        "cost_per_claim": 28.7802
+      },
+      "generic_share_of_claims": 0.880161,
+      "brand_share_of_spending": 0.824025
+    },
+    "2022": {
+      "Brand": {
+        "drugs": 2115,
+        "spending": 199284431255.74,
+        "claims": 184069722,
+        "cost_per_claim": 1082.6573
+      },
+      "Generic": {
+        "drugs": 1106,
+        "spending": 40494784433.74,
+        "claims": 1355141412,
+        "cost_per_claim": 29.8823
+      },
+      "generic_share_of_claims": 0.880413,
+      "brand_share_of_spending": 0.831116
+    },
+    "2023": {
+      "Brand": {
+        "drugs": 2268,
+        "spending": 232752326375.05,
+        "claims": 204782222,
+        "cost_per_claim": 1136.5846
+      },
+      "Generic": {
+        "drugs": 1137,
+        "spending": 43056592377.65,
+        "claims": 1411906343,
+        "cost_per_claim": 30.4954
+      },
+      "generic_share_of_claims": 0.873332,
+      "brand_share_of_spending": 0.84389
+    },
+    "2024": {
+      "Brand": {
+        "drugs": 2441,
+        "spending": 252049756370.87,
+        "claims": 216640463,
+        "cost_per_claim": 1163.4473
+      },
+      "Generic": {
+        "drugs": 1184,
+        "spending": 36618085687.53,
+        "claims": 1495016552,
+        "cost_per_claim": 24.4934
+      },
+      "generic_share_of_claims": 0.873432,
+      "brand_share_of_spending": 0.873148
+    }
+  },
+  "top_n": {
+    "n": 10,
+    "year": 2024,
+    "rows": [
+      {
+        "rank": 1,
+        "brand_name": "Eliquis",
+        "generic_name": "Apixaban",
+        "drug_type": "Brand",
+        "spending": 20774929225.0,
+        "claims": 24061332,
+        "cost_per_claim": 863.42,
+        "share_of_total": 0.071968
+      },
+      {
+        "rank": 2,
+        "brand_name": "Ozempic",
+        "generic_name": "Semaglutide",
+        "drug_type": "Brand",
+        "spending": 12970296347.0,
+        "claims": 10417182,
+        "cost_per_claim": 1245.09,
+        "share_of_total": 0.044932
+      },
+      {
+        "rank": 3,
+        "brand_name": "Jardiance",
+        "generic_name": "Empagliflozin",
+        "drug_type": "Brand",
+        "spending": 11435997421.0,
+        "claims": 11368280,
+        "cost_per_claim": 1005.96,
+        "share_of_total": 0.039616
+      },
+      {
+        "rank": 4,
+        "brand_name": "Mounjaro",
+        "generic_name": "Tirzepatide",
+        "drug_type": "Brand",
+        "spending": 6336942640.7,
+        "claims": 5105397,
+        "cost_per_claim": 1241.22,
+        "share_of_total": 0.021952
+      },
+      {
+        "rank": 5,
+        "brand_name": "Xarelto",
+        "generic_name": "Rivaroxaban",
+        "drug_type": "Brand",
+        "spending": 6232231839.7,
+        "claims": 6660246,
+        "cost_per_claim": 935.74,
+        "share_of_total": 0.02159
+      },
+      {
+        "rank": 6,
+        "brand_name": "Trulicity",
+        "generic_name": "Dulaglutide",
+        "drug_type": "Brand",
+        "spending": 5454134725.1,
+        "claims": 4305141,
+        "cost_per_claim": 1266.89,
+        "share_of_total": 0.018894
+      },
+      {
+        "rank": 7,
+        "brand_name": "Trelegy Ellipta",
+        "generic_name": "Fluticasone/Umeclidin/Vilanter",
+        "drug_type": "Brand",
+        "spending": 5294401776.8,
+        "claims": 6250872,
+        "cost_per_claim": 846.99,
+        "share_of_total": 0.018341
+      },
+      {
+        "rank": 8,
+        "brand_name": "Farxiga",
+        "generic_name": "Dapagliflozin Propanediol",
+        "drug_type": "Brand",
+        "spending": 5290548963.4,
+        "claims": 5634650,
+        "cost_per_claim": 938.93,
+        "share_of_total": 0.018327
+      },
+      {
+        "rank": 9,
+        "brand_name": "Humira(Cf) Pen",
+        "generic_name": "Adalimumab",
+        "drug_type": "Brand",
+        "spending": 4328698864.2,
+        "claims": 490303,
+        "cost_per_claim": 8828.62,
+        "share_of_total": 0.014995
+      },
+      {
+        "rank": 10,
+        "brand_name": "Revlimid",
+        "generic_name": "Lenalidomide",
+        "drug_type": "Brand",
+        "spending": 4179511486.3,
+        "claims": 239843,
+        "cost_per_claim": 17426.03,
+        "share_of_total": 0.014479
+      }
+    ],
+    "top_n_spending": 82297693289.2,
+    "top_n_share_of_total": 0.285095
+  },
+  "movers": {
+    "top5_increase_all": [
+      {
+        "brand_name": "Mounjaro",
+        "generic_name": "Tirzepatide",
+        "spending_py": 2361384157.1,
+        "spending_cy": 6336942640.7,
+        "change": 3975558483.6,
+        "pct_change": 1.683571
+      },
+      {
+        "brand_name": "Ozempic",
+        "generic_name": "Semaglutide",
+        "spending_py": 9194048435.1,
+        "spending_cy": 12970296347.0,
+        "change": 3776247911.9,
+        "pct_change": 0.410727
+      },
+      {
+        "brand_name": "Jardiance",
+        "generic_name": "Empagliflozin",
+        "spending_py": 8839935063.3,
+        "spending_cy": 11435997421.0,
+        "change": 2596062357.7,
+        "pct_change": 0.293674
+      },
+      {
+        "brand_name": "Eliquis",
+        "generic_name": "Apixaban",
+        "spending_py": 18273451967.0,
+        "spending_cy": 20774929225.0,
+        "change": 2501477258.0,
+        "pct_change": 0.136891
+      },
+      {
+        "brand_name": "Vyndamax",
+        "generic_name": "Tafamidis",
+        "spending_py": 1349659508.2,
+        "spending_cy": 2830811857.1,
+        "change": 1481152348.9,
+        "pct_change": 1.097427
+      }
+    ],
+    "top5_increase_established": [
+      {
+        "brand_name": "Mounjaro",
+        "generic_name": "Tirzepatide",
+        "spending_py": 2361384157.1,
+        "spending_cy": 6336942640.7,
+        "change": 3975558483.6,
+        "pct_change": 1.683571
+      },
+      {
+        "brand_name": "Ozempic",
+        "generic_name": "Semaglutide",
+        "spending_py": 9194048435.1,
+        "spending_cy": 12970296347.0,
+        "change": 3776247911.9,
+        "pct_change": 0.410727
+      },
+      {
+        "brand_name": "Jardiance",
+        "generic_name": "Empagliflozin",
+        "spending_py": 8839935063.3,
+        "spending_cy": 11435997421.0,
+        "change": 2596062357.7,
+        "pct_change": 0.293674
+      },
+      {
+        "brand_name": "Eliquis",
+        "generic_name": "Apixaban",
+        "spending_py": 18273451967.0,
+        "spending_cy": 20774929225.0,
+        "change": 2501477258.0,
+        "pct_change": 0.136891
+      },
+      {
+        "brand_name": "Vyndamax",
+        "generic_name": "Tafamidis",
+        "spending_py": 1349659508.2,
+        "spending_cy": 2830811857.1,
+        "change": 1481152348.9,
+        "pct_change": 1.097427
+      }
+    ],
+    "top5_decrease": [
+      {
+        "brand_name": "Lantus Solostar",
+        "generic_name": "Insulin Glargine,Hum.Rec.Anlog",
+        "spending_py": 3157233281.8,
+        "spending_cy": 699132485.95,
+        "change": -2458100795.85,
+        "pct_change": -0.778562
+      },
+      {
+        "brand_name": "Trulicity",
+        "generic_name": "Dulaglutide",
+        "spending_py": 7363856224.3,
+        "spending_cy": 5454134725.1,
+        "change": -1909721499.2,
+        "pct_change": -0.259337
+      },
+      {
+        "brand_name": "Novolog Flexpen",
+        "generic_name": "Insulin Aspart",
+        "spending_py": 1875605626.8,
+        "spending_cy": 318913548.94,
+        "change": -1556692077.86,
+        "pct_change": -0.829968
+      },
+      {
+        "brand_name": "Symbicort",
+        "generic_name": "Budesonide/Formoterol Fumarate",
+        "spending_py": 2004295917.7,
+        "spending_cy": 597805783.11,
+        "change": -1406490134.59,
+        "pct_change": -0.701738
+      },
+      {
+        "brand_name": "Levemir Flexpen",
+        "generic_name": "Insulin Detemir",
+        "spending_py": 1025556477.3,
+        "spending_cy": 121306539.23,
+        "change": -904249938.07,
+        "pct_change": -0.881716
+      }
+    ],
+    "top5_new_in_cy": [
+      {
+        "brand_name": "Dapagliflozin",
+        "generic_name": "Dapagliflozin Propanediol",
+        "spending_py": null,
+        "spending_cy": 201933747.14,
+        "change": 201933747.14,
+        "pct_change": null
+      },
+      {
+        "brand_name": "Winrevair",
+        "generic_name": "Sotatercept-Csrk",
+        "spending_py": null,
+        "spending_cy": 177621007.9,
+        "change": 177621007.9,
+        "pct_change": null
+      },
+      {
+        "brand_name": "Mirabegron ER",
+        "generic_name": "Mirabegron",
+        "spending_py": null,
+        "spending_cy": 134306930.83,
+        "change": 134306930.83,
+        "pct_change": null
+      },
+      {
+        "brand_name": "Rezdiffra",
+        "generic_name": "Resmetirom",
+        "spending_py": null,
+        "spending_cy": 69106676.97,
+        "change": 69106676.97,
+        "pct_change": null
+      },
+      {
+        "brand_name": "Wainua",
+        "generic_name": "Eplontersen Sodium",
+        "spending_py": null,
+        "spending_cy": 56861356.74,
+        "change": 56861356.74,
+        "pct_change": null
+      }
+    ]
+  },
+  "checks": {
+    "manufacturer_spending_sum_equals_overall_cy": true,
+    "manufacturer_claims_sum_equals_overall_cy": true,
+    "drug_year_rows_with_blank_beneficiaries": 544,
+    "brand_names_ending_in_asterisk": 191,
+    "numeric_first_words": 0
+  }
+}
